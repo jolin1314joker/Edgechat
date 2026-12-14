@@ -1,3 +1,6 @@
+import { hasPermission } from "../../shared/admin-permissions.ts";
+import { readAuthorization } from "./rbac/authorization.ts";
+
 const ROOM_KINDS = new Set(["public", "private", "dm"]);
 
 export const ROOM_ACCESS_FAILURE = Object.freeze({
@@ -133,4 +136,31 @@ export async function authorizeMessageModeration(db, principal, kind, roomId) {
 		return { ok: false, reason: ROOM_ACCESS_FAILURE.FORBIDDEN };
 	}
 	return { ...access, membership };
+}
+
+export async function authorizeMessageDeletion(db, principal, kind, roomId, target) {
+	const access = await authorizeRoom(db, principal, kind, roomId);
+	if (!access.ok) {
+		return access;
+	}
+	let auth;
+	try {
+		auth = await readAuthorization(db, access.identity.userId);
+	} catch {
+		return { ok: false, reason: ROOM_ACCESS_FAILURE.FORBIDDEN };
+	}
+	const canDeleteAll = hasPermission(auth, "channels.messages.delete_all");
+	if (canDeleteAll) {
+		return { ...access, auth, scope: "all" };
+	}
+	const canDeleteOwn = hasPermission(auth, "channels.messages.delete_own");
+	if (
+		canDeleteOwn &&
+		target &&
+		Number(target.channel_id) === Number(access.room.id) &&
+		Number(target.sender_id) === Number(access.identity.userId)
+	) {
+		return { ...access, auth, scope: "own" };
+	}
+	return { ok: false, reason: ROOM_ACCESS_FAILURE.FORBIDDEN };
 }

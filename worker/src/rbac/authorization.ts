@@ -6,13 +6,15 @@ export const AUTHORIZATION_COLUMNS = `u.is_super_admin, u.management_protected, 
   r.id AS role_id, r.name AS role_name, r.enabled AS role_enabled, r.revision AS role_revision,
   (SELECT json_group_array(permission_key) FROM rbac_role_permissions WHERE role_id = r.id) AS permission_keys`;
 export const AUTHORIZATION_JOIN = `LEFT JOIN rbac_user_roles ur ON ur.user_id = u.id LEFT JOIN rbac_roles r ON r.id = ur.role_id`;
+const CHAT_ONLY_PERMISSIONS = new Set(['channels.messages.delete_all', 'channels.messages.delete_own']);
+
 export function authorizationFromRow(row) {
   if (!row.role_id) console.error('authorization_membership_missing');
   const isSuperAdmin = Boolean(row.is_super_admin && Number(row.role_id) === 1);
   const stored = JSON.parse(row.permission_keys || '[]');
   const permissions = isSuperAdmin ? [...PERMISSION_KEYS] : row.role_enabled && row.role_id !== 1
     ? stored.filter((key: string) => ADMIN_PERMISSIONS.some((p) => p.key === key && p.dependencies.every((d) => stored.includes(d)))) : [];
-  return { isAdmin: isSuperAdmin, isSuperAdmin, canAccessAdmin: isSuperAdmin || permissions.length > 0,
+  return { isAdmin: isSuperAdmin, isSuperAdmin, canAccessAdmin: isSuperAdmin || permissions.some((key: string) => !CHAT_ONLY_PERMISSIONS.has(key)),
     permissions, managementProtected: Boolean(row.management_protected || isSuperAdmin),
     authzVersion: Number(row.authz_version || 0), roleRevision: Number(row.role_revision || 0),
     role: row.role_id ? { id: Number(row.role_id), name: row.role_name, enabled: Boolean(row.role_enabled) } : null };

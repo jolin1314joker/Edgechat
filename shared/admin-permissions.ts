@@ -11,6 +11,8 @@ export const ADMIN_PERMISSIONS = [
   ['invites.revoke', 'invites', '撤销注册邀请', '不改变受邀账号的权限', 'invites.read'],
   ['channels.read', 'channels', '查看群组清单', '仅群组元数据，不含消息或成员明细'],
   ['channels.delete', 'channels', '删除群组', '系统 general 群不可删除', 'channels.read', 'high'],
+  ['channels.messages.delete_all', 'channels', '删除所有消息', '可删除任意群聊（含 general）与私信中的任意消息', undefined, 'high'],
+  ['channels.messages.delete_own', 'channels', '删除自己消息', '可删除自己发送的消息'],
   ['storage.read', 'storage', '查看存储统计', '用量摘要，不含对象路径或文件正文'],
   ['storage.scan', 'storage', '扫描存储', '每页最多 1000 个对象，单用户限速', 'storage.read'],
   ['site.read', 'site', '查看站点外观', '公开名称、图标与配色，不含安全配置'],

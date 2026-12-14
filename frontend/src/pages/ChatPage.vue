@@ -34,6 +34,7 @@ import { useUserBlock } from '../composables/useUserBlock.ts';
 import { useVoiceCall } from '../composables/useVoiceCall.ts';
 import VoiceCallBar from '../components/chat/VoiceCallBar.vue';
 import { resolveMentionUserIds } from '../mentions.ts';
+import { can } from '../authorization.ts';
 import store from '../store.js';
 import api from '../api.js';
 import { useUserProfile } from '../composables/useUserProfile.ts';
@@ -198,6 +199,15 @@ const canModerateMessages = computed(
 const canPinMessages = computed(
   () => Boolean(activeRoom.value?.kind !== 'dm' && canManageActiveRoom.value)
 );
+const canDeleteSelectedMessage = computed(() => {
+  const message = messageMenu.value.message;
+  if (!message) return false;
+  if (can('channels.messages.delete_all')) return true;
+  if (can('channels.messages.delete_own')) {
+    return message.sender?.kind !== 'external' && Number(message.sender?.id) === Number(session.value?.userId);
+  }
+  return false;
+});
 const {
   messageMenu,
   closeMessageMenu,
@@ -821,7 +831,7 @@ watch(
           :x="messageMenu.x"
           :y="messageMenu.y"
 		  :can-pin="canPinMessages"
-			  :can-delete="canModerateMessages"
+			  :can-delete="canDeleteSelectedMessage"
 			  :can-copy="Boolean(messageMenu.message?.content)"
 			  :pinned="selectedMessageIsPinned"
 			  @close="closeMessageMenu"

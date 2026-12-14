@@ -1,6 +1,6 @@
 import { cleanupR2Keys } from "./gc.js";
 import { getMessageDeletionTarget, softDeleteMessage } from "./data/messages.js";
-import { authorizeMessageModeration } from "./room-access.js";
+import { authorizeMessageDeletion } from "./room-access.js";
 import { hasFileStorage } from "./storage/index.ts";
 
 export class MessageDeletionError extends Error {
@@ -11,7 +11,7 @@ export class MessageDeletionError extends Error {
 }
 
 export function createMessageDeletion({
-	authorize = authorizeMessageModeration,
+	authorize = authorizeMessageDeletion,
 	persistDeletion = softDeleteMessage,
 	getDeletionTarget = getMessageDeletionTarget,
 	cleanupAttachments = cleanupR2Keys,
@@ -22,21 +22,23 @@ export function createMessageDeletion({
 			throw new MessageDeletionError("消息不存在");
 		}
 
+		const target = await getDeletionTarget(env.DB, messageId);
+		if (!target || Number(target.channel_id) !== Number(meta.room.id)) {
+			throw new MessageDeletionError("消息不存在或已被删除");
+		}
+
 		const access = await authorize(
 			env.DB,
 			meta.principal,
 			meta.room.kind,
 			meta.room.id,
+			target,
 		);
 		if (!access.ok) {
 			throw new MessageDeletionError("无权删除该消息");
 		}
 
-		let attachmentKey = null;
-		if (hasFileStorage(env)) {
-			const target = await getDeletionTarget(env.DB, messageId);
-			attachmentKey = target?.attachment_key || null;
-		}
+		const attachmentKey = hasFileStorage(env) ? target.attachment_key || null : null;
 
 		const deleted = await persistDeletion(env.DB, {
 			channelId: meta.room.id,

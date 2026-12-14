@@ -19,9 +19,11 @@ export function directSigner(env) {
   if (!/^[a-f\d]{32}$/.test(accountId) || !/^[a-z0-9-]+$/.test(bucket) || !accessKeyId || !secretAccessKey) {
     throw new Error('R2 直传配置无效');
   }
+  const proxyOrigin = String(env.R2_DIRECT_PROXY_ORIGIN || '').trim().replace(/\/+$/, '');
   const client = new AwsClient({ service: 's3', region: 'auto', accessKeyId, secretAccessKey });
   return async (key, part?: { uploadId: string; number: number; bytes: number }) => {
-    const url = new URL('https://' + accountId + '.r2.cloudflarestorage.com/' + bucket + '/' + key);
+    const r2Origin = 'https://' + accountId + '.r2.cloudflarestorage.com';
+    const url = new URL(r2Origin + '/' + bucket + '/' + key);
     url.searchParams.set('X-Amz-Expires', part ? '3600' : '300');
     if (part) {
       url.searchParams.set('partNumber', String(part.number));
@@ -32,6 +34,6 @@ export function directSigner(env) {
       method: part ? 'PUT' : 'GET', headers: part ? { 'content-length': String(part.bytes) } : {},
       aws: { signQuery: true, allHeaders: true },
     });
-    return signed.url;
+    return proxyOrigin ? signed.url.replace(r2Origin, proxyOrigin) : signed.url;
   };
 }

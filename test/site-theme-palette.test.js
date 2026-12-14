@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const css = readFileSync(new URL('../frontend/src/styles/color-themes.css', import.meta.url), 'utf8');
-const tokens = Object.fromEntries([...css.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((match) => [match[1], match[2]]));
+const sakuraBlock = css.match(/:root\[data-color-theme="cream-sakura"\]\s*\{([^}]*)\}/)?.[1] ?? '';
+const tokens = Object.fromEntries([...sakuraBlock.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((match) => [match[1], match[2]]));
 const colors = name => tokens[name].match(/#[\da-f]{6}/gi);
 function luminance(hex) {
   const [r, g, b] = hex.slice(1).match(/../g).map(value => parseInt(value, 16) / 255)

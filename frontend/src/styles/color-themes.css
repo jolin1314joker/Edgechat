@@ -74,3 +74,502 @@
   --admin-green-hover: var(--site-brand-hover);
   --admin-focus: var(--site-brand);
 }
+
+/* 清风抹茶绿 (Mint Matcha) */
+:root[data-color-theme="mint-matcha"] {
+  --site-brand: #2f7d5d;
+  --site-brand-hover: #25664b;
+  --site-action-bg: linear-gradient(120deg, #cbeedd, #d9f3ec);
+  --site-action-hover: linear-gradient(120deg, #bbe6d1, #c9ecdf);
+  --site-action-pressed: linear-gradient(120deg, #aadcc4, #b9e3d4);
+  --site-action-solid: #cbeedd;
+  --site-action-border: #b6dfca;
+  --site-on-action: #1f4f3b;
+  --site-button-background: var(--site-action-bg);
+  --site-brand-rgb: 47, 125, 93;
+  --site-secondary-rgb: 126, 206, 174;
+  --site-background: linear-gradient(130deg, #f3fbf7 0%, #eef9f3 50%, #e7f6f2 100%);
+  --site-link: #2a7355;
+  --site-selected: #e5f5ec;
+  --site-avatar: linear-gradient(135deg, #d7f2e3, #e2f7f3);
+  --bg: #f6fcf9;
+  --text: #22372e;
+  --text-soft: #567064;
+  --warm: var(--site-brand);
+  --warm-soft: #e4f5ec;
+  --cool: var(--site-brand);
+  --cool-soft: #e5f6f3;
+
+  --auth-canvas: #f5fbf8;
+  --auth-tide: linear-gradient(145deg, #f4fcf8 0%, #dff4e8 42%, #e3f5f3 100%);
+  --auth-ink: #244a3a;
+  --auth-brand: #2f7d5d;
+  --auth-muted: #567064;
+  --auth-wave-sky: #f5fbf8;
+  --auth-wave-horizon: #eaf6f0;
+  --auth-wave-depth-rgb: 126, 206, 174;
+
+  --chat-canvas: #f5fbf8;
+  --chat-rail: #eaf6f0;
+  --chat-hover: #eef8f2;
+  --chat-selected: #e2f4ea;
+  --chat-pressed: #d2ebdd;
+  --chat-outgoing: #dff3e8;
+  --chat-ink: #22372e;
+  --chat-muted: #567064;
+  --chat-subtle: #5f7a6d;
+  --chat-line: #dcece3;
+  --chat-accent: var(--site-brand);
+  --chat-accent-hover: var(--site-brand-hover);
+  --chat-accent-pressed: #1d543d;
+  --chat-disabled: #e3efe8;
+  --chat-scrollbar: rgba(47, 125, 93, 0.28);
+
+  --admin-workspace: var(--site-background);
+  --admin-subtle: #f4faf7;
+  --admin-ink: #244a3a;
+  --admin-ink-hover: #2f614c;
+  --admin-brand: var(--site-brand);
+  --admin-selected: var(--site-selected);
+  --admin-green-bg: #eaf7f0;
+  --admin-green: var(--site-brand);
+  --admin-green-hover: var(--site-brand-hover);
+  --admin-focus: var(--site-brand);
+}
+
+/* 薰衣草星雾 (Lavender Mist) */
+:root[data-color-theme="lavender-mist"] {
+  --site-brand: #6350a8;
+  --site-brand-hover: #524093;
+  --site-action-bg: linear-gradient(120deg, #e1d7fc, #d8e5ff);
+  --site-action-hover: linear-gradient(120deg, #d5c7fa, #cadbff);
+  --site-action-pressed: linear-gradient(120deg, #c7b6f7, #bad0fd);
+  --site-action-solid: #e1d7fc;
+  --site-action-border: #cfc2f3;
+  --site-on-action: #3d2f6e;
+  --site-button-background: var(--site-action-bg);
+  --site-brand-rgb: 99, 80, 168;
+  --site-secondary-rgb: 148, 174, 245;
+  --site-background: linear-gradient(130deg, #f8f6ff 0%, #f3efff 50%, #eef4ff 100%);
+  --site-link: #5b489e;
+  --site-selected: #ede8fd;
+  --site-avatar: linear-gradient(135deg, #e7dffe, #dce8ff);
+  --bg: #faf9ff;
+  --text: #2f2a45;
+  --text-soft: #665f82;
+  --warm: var(--site-brand);
+  --warm-soft: #eee9fe;
+  --cool: var(--site-brand);
+  --cool-soft: #eaf0ff;
+
+  --auth-canvas: #f9f7ff;
+  --auth-tide: linear-gradient(145deg, #faf8ff 0%, #ece4ff 42%, #e4eeff 100%);
+  --auth-ink: #43376e;
+  --auth-brand: #6350a8;
+  --auth-muted: #665f82;
+  --auth-wave-sky: #f9f7ff;
+  --auth-wave-horizon: #f0ebfd;
+  --auth-wave-depth-rgb: 148, 174, 245;
+
+  --chat-canvas: #f8f6ff;
+  --chat-rail: #f0edfc;
+  --chat-hover: #f3effd;
+  --chat-selected: #eae4fc;
+  --chat-pressed: #ded5fa;
+  --chat-outgoing: #ebe5fc;
+  --chat-ink: #2f2a45;
+  --chat-muted: #665f82;
+  --chat-subtle: #6e678a;
+  --chat-line: #e4dff2;
+  --chat-accent: var(--site-brand);
+  --chat-accent-hover: var(--site-brand-hover);
+  --chat-accent-pressed: #423378;
+  --chat-disabled: #e9e4f5;
+  --chat-scrollbar: rgba(99, 80, 168, 0.28);
+
+  --admin-workspace: var(--site-background);
+  --admin-subtle: #f7f5fe;
+  --admin-ink: #43376e;
+  --admin-ink-hover: #57488a;
+  --admin-brand: var(--site-brand);
+  --admin-selected: var(--site-selected);
+  --admin-green-bg: #f1ecfe;
+  --admin-green: var(--site-brand);
+  --admin-green-hover: var(--site-brand-hover);
+  --admin-focus: var(--site-brand);
+}
+
+/* 落日蜜桃橘 (Sunset Peach) */
+:root[data-color-theme="sunset-peach"] {
+  --site-brand: #b85a3a;
+  --site-brand-hover: #9e4b2f;
+  --site-action-bg: linear-gradient(120deg, #fddbc7, #fde9d2);
+  --site-action-hover: linear-gradient(120deg, #fbcdb3, #fce0c0);
+  --site-action-pressed: linear-gradient(120deg, #f8be9e, #f9d5ae);
+  --site-action-solid: #fddbc7;
+  --site-action-border: #f0c6ae;
+  --site-on-action: #6a311d;
+  --site-button-background: var(--site-action-bg);
+  --site-brand-rgb: 184, 90, 58;
+  --site-secondary-rgb: 245, 184, 140;
+  --site-background: linear-gradient(130deg, #fff8f4 0%, #fff4ec 52%, #fef9f0 100%);
+  --site-link: #b05334;
+  --site-selected: #fcede3;
+  --site-avatar: linear-gradient(135deg, #fde2d2, #fef0d9);
+  --bg: #fffaf7;
+  --text: #422e27;
+  --text-soft: #7a6056;
+  --warm: var(--site-brand);
+  --warm-soft: #fdede3;
+  --cool: var(--site-brand);
+  --cool-soft: #fef4e6;
+
+  --auth-canvas: #fff9f5;
+  --auth-tide: linear-gradient(145deg, #fff9f5 0%, #fde6d8 42%, #fef1df 100%);
+  --auth-ink: #63382a;
+  --auth-brand: #b85a3a;
+  --auth-muted: #7a6056;
+  --auth-wave-sky: #fff9f5;
+  --auth-wave-horizon: #fbede3;
+  --auth-wave-depth-rgb: 245, 184, 140;
+
+  --chat-canvas: #fff9f6;
+  --chat-rail: #fbf0e9;
+  --chat-hover: #fdf3ec;
+  --chat-selected: #fae8dc;
+  --chat-pressed: #f5d9c8;
+  --chat-outgoing: #fce7da;
+  --chat-ink: #422e27;
+  --chat-muted: #7a6056;
+  --chat-subtle: #82675d;
+  --chat-line: #efe2da;
+  --chat-accent: var(--site-brand);
+  --chat-accent-hover: var(--site-brand-hover);
+  --chat-accent-pressed: #843d25;
+  --chat-disabled: #f3e6de;
+  --chat-scrollbar: rgba(184, 90, 58, 0.28);
+
+  --admin-workspace: var(--site-background);
+  --admin-subtle: #fef8f4;
+  --admin-ink: #63382a;
+  --admin-ink-hover: #7d4837;
+  --admin-brand: var(--site-brand);
+  --admin-selected: var(--site-selected);
+  --admin-green-bg: #fdf0e7;
+  --admin-green: var(--site-brand);
+  --admin-green-hover: var(--site-brand-hover);
+  --admin-focus: var(--site-brand);
+}
+
+/* 冰川晴海蓝 (Ocean Glacier) */
+:root[data-color-theme="ocean-glacier"] {
+  --site-brand: #1f6fa6;
+  --site-brand-hover: #185c8c;
+  --site-action-bg: linear-gradient(120deg, #c9e6fb, #d6f1f8);
+  --site-action-hover: linear-gradient(120deg, #b8ddf9, #c4eaf5);
+  --site-action-pressed: linear-gradient(120deg, #a6d3f6, #b2e2f1);
+  --site-action-solid: #c9e6fb;
+  --site-action-border: #b2d7f2;
+  --site-on-action: #154263;
+  --site-button-background: var(--site-action-bg);
+  --site-brand-rgb: 31, 111, 166;
+  --site-secondary-rgb: 112, 198, 232;
+  --site-background: linear-gradient(130deg, #f2f9fe 0%, #ecf5fd 50%, #ebf9fc 100%);
+  --site-link: #1d689c;
+  --site-selected: #e2f1fc;
+  --site-avatar: linear-gradient(135deg, #d3ecfd, #dcf4fa);
+  --bg: #f5fafe;
+  --text: #1f3344;
+  --text-soft: #546c80;
+  --warm: var(--site-brand);
+  --warm-soft: #e3f2fc;
+  --cool: var(--site-brand);
+  --cool-soft: #e5f6fb;
+
+  --auth-canvas: #f4f9fe;
+  --auth-tide: linear-gradient(145deg, #f4fafe 0%, #dceefb 42%, #e0f5fa 100%);
+  --auth-ink: #1e4260;
+  --auth-brand: #1f6fa6;
+  --auth-muted: #546c80;
+  --auth-wave-sky: #f4f9fe;
+  --auth-wave-horizon: #e7f3fb;
+  --auth-wave-depth-rgb: 112, 198, 232;
+
+  --chat-canvas: #f4f9fe;
+  --chat-rail: #e9f3fb;
+  --chat-hover: #edf6fc;
+  --chat-selected: #dfeefb;
+  --chat-pressed: #cde4f7;
+  --chat-outgoing: #dfeffc;
+  --chat-ink: #1f3344;
+  --chat-muted: #546c80;
+  --chat-subtle: #5d758a;
+  --chat-line: #d9e8f3;
+  --chat-accent: var(--site-brand);
+  --chat-accent-hover: var(--site-brand-hover);
+  --chat-accent-pressed: #124b73;
+  --chat-disabled: #e2edf5;
+  --chat-scrollbar: rgba(31, 111, 166, 0.28);
+
+  --admin-workspace: var(--site-background);
+  --admin-subtle: #f3f8fd;
+  --admin-ink: #1e4260;
+  --admin-ink-hover: #28567d;
+  --admin-brand: var(--site-brand);
+  --admin-selected: var(--site-selected);
+  --admin-green-bg: #e8f4fc;
+  --admin-green: var(--site-brand);
+  --admin-green-hover: var(--site-brand-hover);
+  --admin-focus: var(--site-brand);
+}
+
+/* 焦糖拿铁金 (Amber Latte) */
+:root[data-color-theme="amber-latte"] {
+  --site-brand: #94632d;
+  --site-brand-hover: #7d5223;
+  --site-action-bg: linear-gradient(120deg, #f3e0bf, #f7ebd4);
+  --site-action-hover: linear-gradient(120deg, #edd4aa, #f3e2c3);
+  --site-action-pressed: linear-gradient(120deg, #e6c695, #edd7b0);
+  --site-action-solid: #f3e0bf;
+  --site-action-border: #e3cca6;
+  --site-on-action: #573817;
+  --site-button-background: var(--site-action-bg);
+  --site-brand-rgb: 148, 99, 45;
+  --site-secondary-rgb: 224, 186, 128;
+  --site-background: linear-gradient(130deg, #fdfbf6 0%, #faf5ea 50%, #f8f6ef 100%);
+  --site-link: #8a5b28;
+  --site-selected: #f5ecdc;
+  --site-avatar: linear-gradient(135deg, #f5e6cb, #f8f0df);
+  --bg: #fefcf8;
+  --text: #3c3124;
+  --text-soft: #736451;
+  --warm: var(--site-brand);
+  --warm-soft: #f6ede0;
+  --cool: var(--site-brand);
+  --cool-soft: #f7f1e6;
+
+  --auth-canvas: #fdfbf6;
+  --auth-tide: linear-gradient(145deg, #fdfbf6 0%, #f5e8d1 42%, #f8f1e2 100%);
+  --auth-ink: #574128;
+  --auth-brand: #94632d;
+  --auth-muted: #736451;
+  --auth-wave-sky: #fdfbf6;
+  --auth-wave-horizon: #f5eee0;
+  --auth-wave-depth-rgb: 224, 186, 128;
+
+  --chat-canvas: #fcfaf5;
+  --chat-rail: #f4eee2;
+  --chat-hover: #f8f3e9;
+  --chat-selected: #f1e7d5;
+  --chat-pressed: #e8dac2;
+  --chat-outgoing: #f3ead8;
+  --chat-ink: #3c3124;
+  --chat-muted: #736451;
+  --chat-subtle: #7c6d59;
+  --chat-line: #e9e0d1;
+  --chat-accent: var(--site-brand);
+  --chat-accent-hover: var(--site-brand-hover);
+  --chat-accent-pressed: #66421b;
+  --chat-disabled: #eee6d8;
+  --chat-scrollbar: rgba(148, 99, 45, 0.28);
+
+  --admin-workspace: var(--site-background);
+  --admin-subtle: #faf6ee;
+  --admin-ink: #574128;
+  --admin-ink-hover: #6e5233;
+  --admin-brand: var(--site-brand);
+  --admin-selected: var(--site-selected);
+  --admin-green-bg: #f6efe2;
+  --admin-green: var(--site-brand);
+  --admin-green-hover: var(--site-brand-hover);
+  --admin-focus: var(--site-brand);
+}
+
+/* =====================================================================
+ * 深色模式 (Dark Mode) — 与所有站点配色主题兼容叠加
+ * ===================================================================== */
+:root[data-appearance="dark"] {
+  color-scheme: dark;
+
+  --bg: #0f131a;
+  --text: #e8edf5;
+  --text-soft: #9aa6b8;
+  --surface-1: rgba(24, 30, 42, 0.78);
+  --surface-2: rgba(20, 26, 36, 0.88);
+  --surface-3: rgba(30, 38, 52, 0.92);
+  --site-background: linear-gradient(135deg, #0d1118 0%, #131926 52%, #0f1722 100%);
+  --site-selected: rgba(var(--site-brand-rgb, 91, 141, 191), 0.22);
+  --site-avatar: linear-gradient(135deg, rgba(var(--site-brand-rgb, 91, 141, 191), 0.34), rgba(var(--site-secondary-rgb, 130, 180, 230), 0.24));
+  --site-action-bg: linear-gradient(125deg, rgba(var(--site-brand-rgb, 91, 141, 191), 0.86), rgba(var(--site-secondary-rgb, 130, 180, 230), 0.72));
+  --site-action-hover: linear-gradient(125deg, rgba(var(--site-brand-rgb, 91, 141, 191), 0.96), rgba(var(--site-secondary-rgb, 130, 180, 230), 0.84));
+  --site-action-pressed: linear-gradient(125deg, rgba(var(--site-brand-rgb, 91, 141, 191), 1), rgba(var(--site-secondary-rgb, 130, 180, 230), 0.92));
+  --site-action-border: rgba(255, 255, 255, 0.14);
+  --site-on-action: #f8fafc;
+  --warm-soft: rgba(var(--site-brand-rgb, 91, 141, 191), 0.2);
+  --cool-soft: rgba(var(--site-secondary-rgb, 130, 180, 230), 0.18);
+
+  --auth-canvas: #0c1017;
+  --auth-tide: linear-gradient(145deg, #0c1018 0%, #141b29 48%, #101926 100%);
+  --auth-ink: #eef2f9;
+  --auth-brand: #a8c7f0;
+  --auth-muted: #9aa6b8;
+  --auth-card-bg: rgba(22, 28, 40, 0.68);
+  --auth-card-border: rgba(255, 255, 255, 0.12);
+  --auth-input-bg: rgba(15, 20, 30, 0.66);
+  --auth-input-hover: rgba(20, 27, 40, 0.82);
+  --auth-input-focus: rgba(24, 32, 48, 0.94);
+
+  --chat-paper: #141a24;
+  --chat-canvas: #0f141d;
+  --chat-rail: #121822;
+  --chat-hover: #1b2331;
+  --chat-selected: #212c3e;
+  --chat-pressed: #27344a;
+  --chat-outgoing: #1f324a;
+  --chat-ink: #e8edf5;
+  --chat-muted: #9aa6b8;
+  --chat-subtle: #8390a3;
+  --chat-line: #232c3d;
+  --chat-accent: #7ab0eb;
+  --chat-accent-hover: #91bff2;
+  --chat-accent-pressed: #629de0;
+  --chat-danger: #f87171;
+  --chat-danger-soft: rgba(248, 113, 113, 0.14);
+  --chat-disabled: #1e2634;
+  --chat-scrollbar: rgba(148, 163, 184, 0.32);
+  --chat-scrim: rgba(0, 0, 0, 0.58);
+  --chat-shadow: 0 1px 3px rgba(0, 0, 0, 0.38);
+  --chat-shadow-panel: 0 16px 40px rgba(0, 0, 0, 0.45);
+
+  --admin-workspace: linear-gradient(160deg, #090d14 0%, #0d1320 52%, #0a0f18 100%);
+  --admin-panel: #141c2b;
+  --admin-subtle: #192336;
+  --admin-active: #1f2b40;
+  --admin-border: rgba(255, 255, 255, 0.08);
+  --admin-border-strong: rgba(255, 255, 255, 0.14);
+  --admin-text: #eaf0f8;
+  --admin-muted: #98a6bc;
+  --admin-faint: #6c7b93;
+  --admin-ink: #f3f7fc;
+  --admin-ink-hover: #ffffff;
+  --admin-brand: #7ab0eb;
+  --admin-selected: rgba(122, 176, 235, 0.16);
+  --admin-green-bg: rgba(45, 212, 191, 0.12);
+  --admin-green: #4fd1c5;
+  --admin-green-hover: #6ee7df;
+  --admin-focus: #7ab0eb;
+  --admin-danger: #f87171;
+  --admin-danger-bg: rgba(248, 113, 113, 0.14);
+  --admin-warning: #fbbf24;
+  --admin-warning-bg: rgba(251, 191, 36, 0.14);
+  --admin-success: #4ade80;
+  --admin-success-bg: rgba(74, 222, 128, 0.14);
+  --admin-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
+  --admin-shadow-raised: 0 14px 32px rgba(0, 0, 0, 0.45);
+
+  --lang-btn-bg: rgba(255, 255, 255, 0.06);
+  --lang-btn-hover: rgba(255, 255, 255, 0.13);
+  --lang-btn-border: rgba(255, 255, 255, 0.14);
+  --lang-btn-hover-border: rgba(255, 255, 255, 0.26);
+  --lang-btn-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --lang-menu-bg: #171e2d;
+  --lang-menu-border: rgba(255, 255, 255, 0.14);
+  --lang-menu-ink: #e8edf5;
+  --lang-menu-hover: rgba(255, 255, 255, 0.08);
+  --lang-menu-active: var(--admin-brand, #7ab0eb);
+}
+
+/* 移除浅色模式下 .admin-content / .app-main 的白色半透明遮罩，避免深色底发灰 */
+:root[data-appearance="dark"] .admin-content,
+:root[data-appearance="dark"] .app-main {
+  background: transparent;
+}
+
+:root[data-appearance="dark"] .app-sidebar {
+  background: var(--surface-1);
+}
+
+/* 深色模式下的各配色主题高光、底色与消息气泡微调 */
+:root[data-appearance="dark"][data-color-theme="cream-sakura"] {
+  --auth-tide: linear-gradient(145deg, #14101b 0%, #201627 48%, #121a28 100%);
+  --auth-brand: #e4a8cc;
+  --chat-accent: #e09ec6;
+  --chat-accent-hover: #ebb4d5;
+  --chat-outgoing: #2c1e33;
+  --chat-selected: #281d30;
+  --admin-workspace: linear-gradient(160deg, #0d0b14 0%, #151020 52%, #0e121e 100%);
+  --admin-panel: #191426;
+  --admin-subtle: #211b31;
+  --admin-brand: #e09ec6;
+  --admin-focus: #e09ec6;
+}
+
+:root[data-appearance="dark"][data-color-theme="mint-matcha"] {
+  --auth-tide: linear-gradient(145deg, #0d1613 0%, #12241d 48%, #0f1d1f 100%);
+  --auth-brand: #7dd9b0;
+  --chat-accent: #68cf9f;
+  --chat-accent-hover: #83ddb3;
+  --chat-outgoing: #193127;
+  --chat-selected: #182b23;
+  --admin-workspace: linear-gradient(160deg, #09110e 0%, #0e1a15 52%, #0b1516 100%);
+  --admin-panel: #12201b;
+  --admin-subtle: #182923;
+  --admin-brand: #68cf9f;
+  --admin-focus: #68cf9f;
+}
+
+:root[data-appearance="dark"][data-color-theme="lavender-mist"] {
+  --auth-tide: linear-gradient(145deg, #110f1d 0%, #1b1730 48%, #13192c 100%);
+  --auth-brand: #b9a8f8;
+  --chat-accent: #a896f2;
+  --chat-accent-hover: #bfb1f8;
+  --chat-outgoing: #252040;
+  --chat-selected: #221d38;
+  --admin-workspace: linear-gradient(160deg, #0c0a17 0%, #141126 52%, #0f1324 100%);
+  --admin-panel: #18152c;
+  --admin-subtle: #201c38;
+  --admin-brand: #a896f2;
+  --admin-focus: #a896f2;
+}
+
+:root[data-appearance="dark"][data-color-theme="sunset-peach"] {
+  --auth-tide: linear-gradient(145deg, #191210 0%, #281a15 48%, #1f1713 100%);
+  --auth-brand: #f4a889;
+  --chat-accent: #eb9675;
+  --chat-accent-hover: #f3ac90;
+  --chat-outgoing: #36221b;
+  --chat-selected: #2e1e18;
+  --admin-workspace: linear-gradient(160deg, #120d0b 0%, #1c1310 52%, #16100e 100%);
+  --admin-panel: #221814;
+  --admin-subtle: #2b1f1a;
+  --admin-brand: #eb9675;
+  --admin-focus: #eb9675;
+}
+
+:root[data-appearance="dark"][data-color-theme="ocean-glacier"] {
+  --auth-tide: linear-gradient(145deg, #0b131c 0%, #102030 48%, #0d1e28 100%);
+  --auth-brand: #7ec8f4;
+  --chat-accent: #66bce8;
+  --chat-accent-hover: #83cbf0;
+  --chat-outgoing: #172e42;
+  --chat-selected: #152838;
+  --admin-workspace: linear-gradient(160deg, #081018 0%, #0d1a26 52%, #0a1620 100%);
+  --admin-panel: #11202e;
+  --admin-subtle: #17293b;
+  --admin-brand: #66bce8;
+  --admin-focus: #66bce8;
+}
+
+:root[data-appearance="dark"][data-color-theme="amber-latte"] {
+  --auth-tide: linear-gradient(145deg, #16130e 0%, #241d14 48%, #1c1811 100%);
+  --auth-brand: #e4bd84;
+  --chat-accent: #d9ae6e;
+  --chat-accent-hover: #e5c18a;
+  --chat-outgoing: #302619;
+  --chat-selected: #292116;
+  --admin-workspace: linear-gradient(160deg, #110e0a 0%, #1a150f 52%, #15120c 100%);
+  --admin-panel: #201a13;
+  --admin-subtle: #292118;
+  --admin-brand: #d9ae6e;
+  --admin-focus: #d9ae6e;
+}

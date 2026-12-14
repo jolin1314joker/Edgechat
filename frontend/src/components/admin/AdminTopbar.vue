@@ -5,6 +5,7 @@ import { useRoute, useRouter } from 'vue-router';
 import { adminRouteIcons } from '../../admin/navigation.ts';
 import { t } from '../../i18n.js';
 import LanguageSwitch from '../ui/LanguageSwitch.vue';
+import AppearanceToggle from '../ui/AppearanceToggle.vue';
 import { canVisit } from '../../authorization.ts';
 
 const route = useRoute();
@@ -21,6 +22,7 @@ const currentTitle = computed(() => t(route.meta.adminTitleKey || 'admin.topbar.
       <h1>{{ currentTitle }}</h1>
     </div>
     <div class="admin-topbar__actions">
+      <AppearanceToggle />
       <LanguageSwitch />
       <button v-if="canVisit('site')" type="button" class="admin-topbar__settings" :aria-label="t('admin.nav.site')" :title="t('admin.nav.site')" @click="router.push('/admin/site')">
         <Settings :size="19" aria-hidden="true" />

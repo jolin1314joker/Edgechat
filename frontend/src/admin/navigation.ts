@@ -63,8 +63,7 @@ export const adminNavigation: NavigationSection[] = [
         to: '/admin/site',
         icon: Palette,
         children: [
-          { id: 'site-appearance', labelKey: 'admin.nav.siteAppearance', hash: '#site-appearance' },
-          { id: 'version-update', labelKey: 'admin.nav.versionUpdate', hash: '#version-update' }
+          { id: 'site-appearance', labelKey: 'admin.nav.siteAppearance', hash: '#site-appearance' }
         ]
       },
       { id: 'storage', labelKey: 'admin.nav.storage', descriptionKey: 'admin.nav.storageDescription', to: '/admin/storage', icon: Database },

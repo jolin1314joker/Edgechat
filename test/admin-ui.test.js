@@ -69,7 +69,7 @@ test('侧栏包含存储统计并移除消息查看入口', () => {
   assert.match(navigationSource, /labelKey: 'admin\.nav\.createUser'/);
   assert.match(navigationSource, /labelKey: 'admin\.nav\.registrationLinks'/);
   assert.match(navigationSource, /labelKey: 'admin\.nav\.siteAppearance'/);
-  assert.match(navigationSource, /labelKey: 'admin\.nav\.versionUpdate'/);
+  assert.doesNotMatch(navigationSource, /labelKey: 'admin\.nav\.versionUpdate'/);
   assert.doesNotMatch(navigationSource, /信息查看|\/admin\/messages/);
   assert.match(sidebarSource, /v-if="!item\.children"/);
   assert.match(sidebarSource, /:aria-expanded="isGroupOpen\(item\)"/);
@@ -239,7 +239,7 @@ test('网站设置只读取站点配置且不重复展示统计信息', () => {
   assert.match(siteAppearanceSource, /api\.adminSiteSettings\(\)/);
   assert.doesNotMatch(siteSource, /adminOverview|admin-metric|站内用户|公开群组|私信会话/);
   assert.match(siteSource, /id="site-appearance"/);
-  assert.match(siteSource, /id="version-update"/);
+  assert.doesNotMatch(siteSource, /id="version-update"/);
 });
 
 test('仪表盘复用现有概况接口并只展示可验证统计', () => {

@@ -1,6 +1,5 @@
 <script setup>
 import AdminSiteAppearance from '../components/admin/AdminSiteAppearance.vue';
-import AdminUpdateStatus from '../components/admin/AdminUpdateStatus.vue';
 import { t } from '../i18n.js';
 </script>
 
@@ -16,9 +15,6 @@ import { t } from '../i18n.js';
     <div class="admin-section__body">
       <section id="site-appearance" class="admin-anchor-section">
         <AdminSiteAppearance />
-      </section>
-      <section id="version-update" class="admin-anchor-section">
-        <AdminUpdateStatus />
       </section>
     </div>
   </div>

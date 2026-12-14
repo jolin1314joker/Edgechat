@@ -18,6 +18,7 @@ import RoomBridgeNotice from '../components/chat/RoomBridgeNotice.vue';
 import PublicGroupDiscovery from '../components/chat/PublicGroupDiscovery.vue';
 import UiAvatar from '../components/ui/Avatar.vue';
 import LanguageSwitch from '../components/ui/LanguageSwitch.vue';
+import AppearanceToggle from '../components/ui/AppearanceToggle.vue';
 import { useActiveRoom } from '../composables/useActiveRoom.js';
 import { useBrowserNotifications } from '../composables/useBrowserNotifications.js';
 import { useChatRoom } from '../composables/useChatRoom.js';
@@ -634,17 +635,7 @@ watch(
           </button>
           <h1 class="brand-title">EdgeChat</h1>
           <div class="sidebar-header-actions">
-            <a
-              class="header-action header-action--github"
-              href="https://github.com/aozorae/Edgechat"
-              target="_blank"
-              rel="noopener noreferrer"
-              :title="t('nav.githubRepository')"
-              :aria-label="t('nav.openGithubRepository')"
-            >
-              <img src="/github.svg" alt="" width="20" height="20" />
-              <span class="sr-only">{{ t('nav.openGithubRepository') }}</span>
-            </a>
+            <AppearanceToggle class="header-action" :size="19" />
             <button
               type="button"
               class="header-action header-action--primary"
@@ -1408,8 +1399,7 @@ watch(
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  /* 超宽屏保持对话集中，避免左右气泡相距过远；窄屏沿用安全区留白。 */
-  padding: 24px max(28px, calc((100% - 960px) / 2));
+  padding: 24px 28px;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
   touch-action: pan-y;

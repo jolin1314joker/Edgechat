@@ -17,11 +17,13 @@ import './styles/color-themes.css';
 import './styles/visual-effects.css';
 import { initLiquidGlass } from './liquid-glass.ts';
 import { initVisualEffects } from './visual-effects.ts';
+import { initAppearanceMode } from './appearance-mode.ts';
 import { initializeI18n } from './i18n.js';
 import { parseNotificationRoomTarget, takeNotificationRoomTarget } from './notification-target.js';
 import { installChunkLoadRecovery } from './chunk-load.ts';
 
 installChunkLoadRecovery(window);
+initAppearanceMode();
 // 挂载页面前应用偏好，避免低特效用户先看到一帧完整玻璃效果。
 const disposeVisualEffects = initVisualEffects();
 

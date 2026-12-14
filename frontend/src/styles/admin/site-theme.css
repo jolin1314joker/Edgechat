@@ -22,6 +22,21 @@
 [data-palette="cream-sakura"] .site-theme__swatches i { background: #fff5fa; }
 [data-palette="cream-sakura"] .site-theme__swatches i:nth-child(2) { background: #f8d8e9; }
 [data-palette="cream-sakura"] .site-theme__swatches i:last-child { background: #dfedfc; }
+[data-palette="mint-matcha"] .site-theme__swatches i { background: #f3fbf7; }
+[data-palette="mint-matcha"] .site-theme__swatches i:nth-child(2) { background: #cfeede; }
+[data-palette="mint-matcha"] .site-theme__swatches i:last-child { background: #3f8f6b; }
+[data-palette="lavender-mist"] .site-theme__swatches i { background: #f7f4ff; }
+[data-palette="lavender-mist"] .site-theme__swatches i:nth-child(2) { background: #e2d8fc; }
+[data-palette="lavender-mist"] .site-theme__swatches i:last-child { background: #6b54b5; }
+[data-palette="sunset-peach"] .site-theme__swatches i { background: #fff7f2; }
+[data-palette="sunset-peach"] .site-theme__swatches i:nth-child(2) { background: #fddcc8; }
+[data-palette="sunset-peach"] .site-theme__swatches i:last-child { background: #cf6b4a; }
+[data-palette="ocean-glacier"] .site-theme__swatches i { background: #f1f8fe; }
+[data-palette="ocean-glacier"] .site-theme__swatches i:nth-child(2) { background: #cde7fa; }
+[data-palette="ocean-glacier"] .site-theme__swatches i:last-child { background: #2673a8; }
+[data-palette="amber-latte"] .site-theme__swatches i { background: #fdfaf3; }
+[data-palette="amber-latte"] .site-theme__swatches i:nth-child(2) { background: #f3e2c4; }
+[data-palette="amber-latte"] .site-theme__swatches i:last-child { background: #9c6b36; }
 .site-theme__label { font-size: 14px; font-weight: 600; }
 .site-theme__state { margin-left: auto; color: var(--admin-muted); font-size: 12px; }
 .site-theme__feedback { margin: 12px 0 0; }

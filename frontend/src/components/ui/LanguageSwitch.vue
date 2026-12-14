@@ -77,19 +77,19 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', handleOutsideP
   display: inline-grid;
   place-items: center;
   padding: 0;
-  border: 1px solid rgba(88, 107, 124, 0.22);
+  border: 1px solid var(--lang-btn-border, rgba(88, 107, 124, 0.22));
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.72);
+  background: var(--lang-btn-bg, rgba(255, 255, 255, 0.72));
   color: currentColor;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  box-shadow: var(--lang-btn-shadow, inset 0 1px 0 rgba(255, 255, 255, 0.72));
   cursor: pointer;
   touch-action: manipulation;
   transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 
 .language-switch:hover {
-  border-color: rgba(45, 156, 151, 0.42);
-  background: rgba(255, 255, 255, 0.94);
+  border-color: var(--lang-btn-hover-border, rgba(45, 156, 151, 0.42));
+  background: var(--lang-btn-hover, rgba(255, 255, 255, 0.94));
 }
 
 .language-switch:active {
@@ -108,10 +108,10 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', handleOutsideP
   right: 0;
   width: 152px;
   padding: 6px;
-  border: 1px solid rgba(88, 107, 124, 0.2);
+  border: 1px solid var(--lang-menu-border, rgba(88, 107, 124, 0.2));
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.98);
-  box-shadow: 0 12px 32px rgba(27, 44, 56, 0.16);
+  background: var(--lang-menu-bg, rgba(255, 255, 255, 0.98));
+  box-shadow: 0 12px 32px rgba(27, 44, 56, 0.22);
 }
 
 .language-switch__option {
@@ -125,7 +125,7 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', handleOutsideP
   border: 0;
   border-radius: 6px;
   background: transparent;
-  color: #1f292e;
+  color: var(--lang-menu-ink, #1f292e);
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -134,11 +134,11 @@ onBeforeUnmount(() => document.removeEventListener('pointerdown', handleOutsideP
 .language-switch__option:hover,
 .language-switch__option:focus-visible {
   outline: none;
-  background: rgba(45, 156, 151, 0.1);
+  background: var(--lang-menu-hover, rgba(45, 156, 151, 0.1));
 }
 
 .language-switch__option[aria-current='true'] {
-  color: #08766a;
+  color: var(--lang-menu-active, #08766a);
   font-weight: 650;
 }
 

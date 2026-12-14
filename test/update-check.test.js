@@ -196,7 +196,7 @@ test("更新状态只挂载在管理员路由保护的网站设置页", () => {
 	);
 	const router = readFileSync(new URL("../frontend/src/router.js", import.meta.url), "utf8");
 
-	assert.match(adminSitePage, /<AdminUpdateStatus\s*\/>/);
+	assert.doesNotMatch(adminSitePage, /<AdminUpdateStatus\s*\/>/);
 	assert.match(router, /path: '\/admin'[\s\S]*meta: \{ admin: true/);
 	assert.match(router, /path: 'site'[\s\S]*meta: \{ admin: true/);
 	assert.match(router, /store\.refreshAuthorization\(\)/);

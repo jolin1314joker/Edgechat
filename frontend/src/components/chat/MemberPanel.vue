@@ -130,12 +130,12 @@ const emit = defineEmits(['close', 'update:inviteUserId', 'invite', 'remove-memb
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: #54656f;
+  color: var(--chat-muted, #54656f);
   touch-action: manipulation;
 }
 
 .chat-member-panel__close:hover,
 .chat-member-panel__close:active {
-  background: rgba(0, 0, 0, 0.06);
+  background: rgba(var(--site-brand-rgb, 122, 176, 235), 0.14);
 }
 </style>

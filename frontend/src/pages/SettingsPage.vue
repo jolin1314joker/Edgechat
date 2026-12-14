@@ -7,6 +7,7 @@ import TelegramNotificationSettings from '../components/settings/TelegramNotific
 import VisualEffectsSettings from '../components/settings/VisualEffectsSettings.vue';
 import UiAvatar from '../components/ui/Avatar.vue';
 import LanguageSwitch from '../components/ui/LanguageSwitch.vue';
+import AppearanceToggle from '../components/ui/AppearanceToggle.vue';
 import { isCapacitorAndroid, pickNativeFile } from '../capacitor-platform.ts';
 import { useI18n } from '../i18n.js';
 import { BIO_MAX_LENGTH, bioLength, normalizeBio } from '../../../shared/user-profile.ts';
@@ -306,6 +307,7 @@ async function changePassword() {
           <span class="settings-kicker">{{ t('settings.profileKicker') }}</span>
         </div>
         <div class="settings-header__right">
+          <AppearanceToggle :size="18" />
           <LanguageSwitch />
           <div class="avatar-block">
             <button type="button" class="avatar-trigger" @click="openAvatarPicker" :title="t('settings.changeAvatarTitle')">
@@ -489,13 +491,16 @@ async function changePassword() {
   gap: 16px;
   padding: 28px;
   border-radius: 24px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(247, 250, 253, 0.68)),
-    rgba(255, 255, 255, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow:
+  background: var(
+    --glass-surface,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(247, 250, 253, 0.68))
+  );
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.7));
+  box-shadow: var(
+    --glass-shadow,
     0 24px 60px rgba(var(--site-brand-rgb, 91, 141, 191), 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    inset 0 1px 0 rgba(255, 255, 255, 0.8)
+  );
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   opacity: 0;
@@ -659,11 +664,11 @@ async function changePassword() {
   gap: 12px;
   padding: 20px;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: var(--glass-card, rgba(255, 255, 255, 0.5));
+  border: 1px solid var(--glass-border-subtle, rgba(255, 255, 255, 0.5));
   box-shadow:
     0 4px 16px rgba(var(--site-brand-rgb, 91, 141, 191), 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
   opacity: 0;
   animation: sectionRise 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
@@ -703,8 +708,8 @@ async function changePassword() {
   width: 100%;
   padding: 10px 14px;
   border-radius: 12px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--glass-border-subtle, rgba(0, 0, 0, 0.08));
+  background: var(--glass-input-bg, rgba(255, 255, 255, 0.6));
   color: var(--auth-ink, #2c4a6e);
   font-size: 14px;
   outline: none;
@@ -713,9 +718,18 @@ async function changePassword() {
 }
 
 .field-compact input:focus {
-  border-color: rgba(var(--site-brand-rgb, 91, 141, 191), 0.35);
-  box-shadow: 0 0 0 3px rgba(var(--site-brand-rgb, 91, 141, 191), 0.08);
-  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(var(--site-brand-rgb, 91, 141, 191), 0.45);
+  box-shadow: 0 0 0 3px rgba(var(--site-brand-rgb, 91, 141, 191), 0.14);
+  background: var(--glass-input-focus, rgba(255, 255, 255, 0.9));
+}
+
+.field-compact input:-webkit-autofill,
+.field-compact input:-webkit-autofill:hover,
+.field-compact input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--auth-ink, #2c4a6e);
+  -webkit-box-shadow: 0 0 0 1000px var(--glass-input-focus, rgba(255, 255, 255, 0.9)) inset;
+  box-shadow: 0 0 0 1000px var(--glass-input-focus, rgba(255, 255, 255, 0.9)) inset;
+  transition: background-color 5000s ease-in-out 0s;
 }
 
 .field-compact input::placeholder {
@@ -762,8 +776,8 @@ async function changePassword() {
   gap: 6px;
   padding: 8px 16px;
   border-radius: 999px;
-  border: 1px solid rgba(var(--site-brand-rgb, 91, 141, 191), 0.1);
-  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid var(--glass-border-subtle, rgba(var(--site-brand-rgb, 91, 141, 191), 0.1));
+  background: var(--glass-card, rgba(255, 255, 255, 0.4));
   color: var(--auth-muted, #6b8aab);
   font-size: 12px;
   font-weight: 500;
@@ -772,8 +786,8 @@ async function changePassword() {
 }
 
 .nav-link:hover {
-  background: rgba(255, 255, 255, 0.7);
-  border-color: rgba(var(--site-brand-rgb, 91, 141, 191), 0.2);
+  background: var(--glass-hover, rgba(255, 255, 255, 0.7));
+  border-color: rgba(var(--site-brand-rgb, 91, 141, 191), 0.3);
   color: var(--auth-ink, #2c4a6e);
   transform: translateY(-1px);
 }
@@ -803,13 +817,16 @@ async function changePassword() {
   gap: 20px;
   padding: 36px;
   border-radius: 28px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(247, 250, 253, 0.72)),
-    rgba(255, 255, 255, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow:
+  background: var(
+    --glass-surface,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(247, 250, 253, 0.72))
+  );
+  border: 1px solid var(--glass-border, rgba(255, 255, 255, 0.7));
+  box-shadow: var(
+    --glass-shadow,
     0 30px 80px rgba(26, 35, 50, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    inset 0 1px 0 rgba(255, 255, 255, 0.8)
+  );
   backdrop-filter: blur(24px) saturate(180%);
 }
 
@@ -895,9 +912,9 @@ async function changePassword() {
 .crop-cancel {
   flex: 1;
   padding: 14px;
-  border: 1px solid rgba(var(--site-brand-rgb, 91, 141, 191), 0.15);
+  border: 1px solid var(--glass-border-subtle, rgba(var(--site-brand-rgb, 91, 141, 191), 0.15));
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.5);
+  background: var(--glass-card, rgba(255, 255, 255, 0.5));
   color: var(--auth-muted, #6b8aab);
   font-size: 16px;
   font-weight: 500;
@@ -906,7 +923,7 @@ async function changePassword() {
 }
 
 .crop-cancel:hover {
-  background: rgba(255, 255, 255, 0.8);
+  background: var(--glass-hover, rgba(255, 255, 255, 0.8));
   color: var(--auth-ink, #2c4a6e);
 }
 

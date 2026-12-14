@@ -300,7 +300,7 @@ onBeforeUnmount(stopPolling);
 
 .telegram-heading__title h2 {
   margin: 0;
-  color: #2c4a6e;
+  color: var(--auth-ink, #2c4a6e);
   font-size: 14px;
   font-weight: 700;
 }
@@ -321,7 +321,7 @@ onBeforeUnmount(stopPolling);
 .telegram-unavailable,
 .telegram-notice {
   margin: 0;
-  color: #6b7c93;
+  color: var(--auth-muted, #6b7c93);
   font-size: 13px;
   line-height: 1.6;
 }
@@ -334,7 +334,7 @@ onBeforeUnmount(stopPolling);
   gap: 8px;
   min-width: 0;
   margin: 0;
-  color: #52708f;
+  color: var(--auth-muted, #52708f);
   font-size: 13px;
   font-weight: 600;
 }
@@ -358,7 +358,7 @@ onBeforeUnmount(stopPolling);
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  color: #2c4a6e;
+  color: var(--auth-ink, #2c4a6e);
   cursor: pointer;
 }
 

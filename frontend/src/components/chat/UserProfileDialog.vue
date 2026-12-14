@@ -86,19 +86,20 @@ useOverlayLifecycle({
   box-sizing: border-box;
   padding: 24px;
   border-radius: 20px;
-  background: var(--color-background, #fff);
-  color: var(--color-text, #111b21);
-  box-shadow: 0 20px 60px rgba(11, 20, 26, 0.2);
+  border: 1px solid var(--chat-line, transparent);
+  background: var(--chat-paper, #fff);
+  color: var(--chat-ink, #111b21);
+  box-shadow: 0 20px 60px rgba(11, 20, 26, 0.28);
   overflow-wrap: anywhere;
 }
 .user-profile-dialog__header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .user-profile-dialog__header h2 { margin: 0; font-size: 18px; }
 .user-profile-dialog__close { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
-.user-profile-dialog__close:hover { background: rgba(11, 20, 26, 0.06); }
+.user-profile-dialog__close:hover { background: var(--chat-hover, rgba(11, 20, 26, 0.06)); }
 .user-profile-dialog__identity { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 0 24px; text-align: center; }
 .user-profile-dialog__identity h3 { margin: 4px 0 0; font-size: 22px; }
 .user-profile-dialog__identity p { margin: 0; }
-.user-profile-dialog__source, .user-profile-dialog__muted { color: #54656f; }
+.user-profile-dialog__source, .user-profile-dialog__muted { color: var(--chat-muted, #54656f); }
 .user-profile-dialog__source { font-size: 12px; }
 .user-profile-dialog h4 { margin: 0 0 8px; font-size: 14px; }
 .user-profile-dialog__bio { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; margin: 0; }

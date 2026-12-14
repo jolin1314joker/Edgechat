@@ -91,15 +91,15 @@ const { t } = useI18n();
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) 44px;
 		overflow: hidden;
-		border: 1px solid #dfe1e5;
+		border: 1px solid var(--chat-line, #dfe1e5);
 		border-radius: 8px;
-		background: #ffffff;
-		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+		background: var(--chat-paper, #ffffff);
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
 		pointer-events: auto;
 	}
 
 	.in-app-notification--attention {
-		border-left: 4px solid var(--site-brand, #3390ec);
+		border-left: 4px solid var(--chat-accent, var(--site-brand, #3390ec));
 	}
 
 	.in-app-notification__content {
@@ -111,13 +111,13 @@ const { t } = useI18n();
 		padding: 10px 0 10px 12px;
 		border: 0;
 		background: transparent;
-		color: #1c1d22;
+		color: var(--chat-ink, #1c1d22);
 		text-align: left;
 		cursor: pointer;
 	}
 
 	.in-app-notification__content:hover {
-		background: #f4f4f5;
+		background: var(--chat-hover, #f4f4f5);
 	}
 
 	.in-app-notification__content:focus-visible,

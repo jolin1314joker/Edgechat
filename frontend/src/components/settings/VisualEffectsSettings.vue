@@ -41,6 +41,7 @@ h2 {
   align-items: center;
   gap: 10px;
   min-height: 44px;
+  color: var(--auth-ink, #2c4a6e);
   cursor: pointer;
 }
 

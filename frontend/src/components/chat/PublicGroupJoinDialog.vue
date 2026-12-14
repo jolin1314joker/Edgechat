@@ -100,8 +100,9 @@ useOverlayLifecycle({
   overflow-y: auto;
   padding: 32px 28px 24px;
   border-radius: 16px;
-  background: #ffffff;
-  box-shadow: 0 20px 60px rgba(11, 20, 26, 0.18);
+  border: 1px solid var(--chat-line, transparent);
+  background: var(--chat-paper, #ffffff);
+  box-shadow: 0 20px 60px rgba(11, 20, 26, 0.28);
   text-align: center;
 }
 
@@ -118,13 +119,13 @@ useOverlayLifecycle({
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: #667781;
+  color: var(--chat-muted, #667781);
   cursor: pointer;
 }
 
 .public-group-dialog__close:hover {
-  background: #f0f2f5;
-  color: #111b21;
+  background: var(--chat-hover, #f0f2f5);
+  color: var(--chat-ink, #111b21);
 }
 
 .public-group-dialog__identity {
@@ -147,13 +148,13 @@ useOverlayLifecycle({
   max-width: 100%;
   margin: 0;
   overflow-wrap: anywhere;
-  color: #111b21;
+  color: var(--chat-ink, #111b21);
   font-size: 20px;
 }
 
 .public-group-dialog__identity p {
   margin: 0;
-  color: #667781;
+  color: var(--chat-muted, #667781);
   font-size: 13px;
   line-height: 1.55;
 }
@@ -164,8 +165,8 @@ useOverlayLifecycle({
   width: 100%;
   margin: 24px 0 0;
   padding: 16px 0;
-  border-top: 1px solid #eef1f3;
-  border-bottom: 1px solid #eef1f3;
+  border-top: 1px solid var(--chat-line, #eef1f3);
+  border-bottom: 1px solid var(--chat-line, #eef1f3);
 }
 
 .public-group-dialog__facts div {
@@ -175,18 +176,18 @@ useOverlayLifecycle({
 }
 
 .public-group-dialog__facts div + div {
-  border-left: 1px solid #eef1f3;
+  border-left: 1px solid var(--chat-line, #eef1f3);
 }
 
 .public-group-dialog__facts dt {
-  color: #8696a0;
+  color: var(--chat-subtle, #8696a0);
   font-size: 12px;
 }
 
 .public-group-dialog__facts dd {
   margin: 0;
   overflow: hidden;
-  color: #111b21;
+  color: var(--chat-ink, #111b21);
   font-size: 14px;
   font-weight: 600;
   text-overflow: ellipsis;
@@ -214,9 +215,9 @@ useOverlayLifecycle({
 }
 
 .public-group-dialog__secondary {
-  border: 1px solid #dce2e5;
-  background: #ffffff;
-  color: #111b21;
+  border: 1px solid var(--chat-line, #dce2e5);
+  background: var(--glass-card, #ffffff);
+  color: var(--chat-ink, #111b21);
 }
 
 .public-group-dialog__primary {

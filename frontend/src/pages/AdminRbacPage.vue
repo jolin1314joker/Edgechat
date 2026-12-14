@@ -37,8 +37,19 @@ async function perform(operation) {
   busy.value = true; error.value = '';
   try { await operation(); } catch (e) { error.value = e.message; } finally { busy.value = false; }
 }
-// 编辑区和成员区位于表格下方，打开后滚动到可视区域，避免用户误以为点击无反应。
-async function reveal() { await nextTick(); workspace.value?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+// 编辑区和成员区位于表格下方，仅在后台滚动容器内滚动，避免把整页 100dvh 容器顶出底部空白。
+async function reveal() {
+  await nextTick();
+  const target = workspace.value;
+  if (!target) return;
+  const scroller = target.closest('.admin-content');
+  if (scroller) {
+    const top = Math.max(0, target.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop - 16);
+    scroller.scrollTo({ top, behavior: 'smooth' });
+  } else {
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
 function closeWorkspace() { editorOpen.value = false; selected.value = null; members.value = []; }
 async function load() { roles.value = (await api.rbacRoles(roleOffset.value)).roles; }
 function edit(role = null) {

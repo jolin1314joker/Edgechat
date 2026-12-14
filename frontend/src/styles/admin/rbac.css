@@ -14,7 +14,7 @@
 .rbac-panel__header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--admin-border); background: var(--admin-subtle); }
 .rbac-panel__header p { margin: 2px 0 0; font-size: 13px; }
 .rbac-panel__body { display: grid; gap: 18px; padding: 18px; }
-.rbac-panel__footer { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; border-top: 1px solid var(--admin-border); background: var(--admin-panel); }
+.rbac-panel__footer { position: sticky; bottom: calc(-1 * var(--admin-space-xl)); z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; border-top: 1px solid var(--admin-border); background: var(--admin-panel); }
 .rbac-panel__footer p { flex: 1 1 280px; margin: 0; font-size: 12px; line-height: 1.5; }
 .rbac-panel > .rbac-pager { margin: 0; padding: 12px 18px; border-top: 1px solid var(--admin-border); }
 .rbac-empty { margin: 0; padding: 28px 18px; text-align: center; color: var(--admin-muted); font-size: 14px; }
